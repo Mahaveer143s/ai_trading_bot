@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ai-trading-dashboard
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python app.py"
+
+  - type: worker
+    name: ai-trading-worker
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python app.py"
