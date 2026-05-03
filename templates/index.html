@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Trading Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>AI Trading Signals</h1>
+
+    <table>
+        <tr>
+            <th>Stock</th>
+            <th>Signal</th>
+            <th>Price</th>
+            <th>Score</th>
+            <th>Reason</th>
+        </tr>
+
+        {% for s in signals %}
+        <tr>
+            <td>{{ s.symbol }}</td>
+            <td>{{ s.signal }}</td>
+            <td>{{ s.price }}</td>
+            <td>{{ s.score }}</td>
+            <td>{{ s.reason }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
