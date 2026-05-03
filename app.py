@@ -4,6 +4,7 @@ import time
 from engine import run_engine
 from telegram_bot import send_message
 from datetime import datetime
+import os
 
 app = Flask(__name__)
 
@@ -29,5 +30,8 @@ if __name__ == "__main__":
             schedule.run_pending()
             time.sleep(1)
 
-    threading.Thread(target=run_scheduler).start()
-    app.run(host="0.0.0.0", port=5000)
+    threading.Thread(target=run_scheduler, daemon=True).start()
+
+    # ✅ IMPORTANT FIX HERE
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
